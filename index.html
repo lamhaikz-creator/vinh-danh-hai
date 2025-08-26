@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khen thưởng Huy chương Vàng</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #FFD700, #FFF8DC);
+        text-align: center;
+        padding: 50px;
+        margin: 0;
+        overflow-x: hidden;
+    }
+    .certificate {
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 700px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+    .certificate::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(#FFD700, #FFA500, #FFD700);
+        animation: rotate 6s linear infinite;
+        z-index: 0;
+        opacity: 0.1;
+    }
+    @keyframes rotate {
+        100% { transform: rotate(360deg); }
+    }
+    .content {
+        position: relative;
+        z-index: 2;
+    }
+    h1 {
+        font-size: 40px;
+        color: #DAA520;
+        margin-bottom: 10px;
+    }
+    h2 {
+        font-size: 30px;
+        color: #444;
+        margin-bottom: 20px;
+    }
+    p {
+        font-size: 22px;
+        color: #333;
+        margin: 10px 0;
+    }
+    .medal {
+        width: 120px;
+        margin: 20px auto;
+        display: block;
+    }
+    .highlight {
+        font-weight: bold;
+        color: #DAA520;
+    }
+    .share-buttons {
+        margin-top: 20px;
+    }
+    .btn {
+        background: #DAA520;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 18px;
+        margin: 10px;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    .btn:hover {
+        background: #b8860b;
+    }
+    /* Canvas pháo hoa */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+    }
+</style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+    <div class="certificate">
+        <div class="content">
+            <img class="medal" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Gold_medal_icon.svg/800px-Gold_medal_icon.svg.png" alt="Huy chương vàng">
+            <h1>VINH DANH THÀNH TÍCH</h1>
+            <h2>Huy chương Vàng - Chạy Việt Dã 20km</h2>
+            <p><span class="highlight">Họ và tên:</span> Lâm Thanh Hải</p>
+            <p><span class="highlight">Lớp:</span> 12A3</p>
+            <p><span class="highlight">Trường:</span> THPT Phan Thanh Giản</p>
+            <p>Xin chúc mừng bạn đã đạt thành tích xuất sắc!</p>
+            <div class="share-buttons">
+                <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https://example.com" target="_blank">📘 Chia sẻ Facebook</a>
+                <a class="btn" href="https://zalo.me/share" target="_blank">💬 Chia sẻ Zalo</a>
+            </div>
+        </div>
+    </div>
+
+<script>
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+
+class Particle {
+    constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.radius = Math.random() * 3 + 2;
+        this.speedX = (Math.random() - 0.5) * 6;
+        this.speedY = (Math.random() - 0.5) * 6;
+        this.alpha = 1;
+    }
+    draw() {
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= 0.02;
+    }
+}
+
+function createFirework(x, y) {
+    const colors = ['#FFD700', '#FFA500', '#FF4500', '#FFFFFF'];
+    for (let i = 0; i < 50; i++) {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particles.push(new Particle(x, y, color));
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) {
+            particles.splice(i, 1);
+            i--;
+        }
+    }
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener('click', (e) => {
+    createFirework(e.clientX, e.clientY);
+});
+
+// Tự động bắn pháo hoa lúc tải trang
+setInterval(() => {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    createFirework(x, y);
+}, 800);
+
+animate();
+</script>
+</body>
+</html>
